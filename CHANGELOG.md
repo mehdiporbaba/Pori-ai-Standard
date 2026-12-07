@@ -1,5 +1,10 @@
 # Changelog
 
+## Optional local tools v0.1 (preview) — 2026-12-07
+- Add Capsule, Index and Doctor, their stdlib-only helper, on-demand guide, and 20 synthetic tests. Keep all existing rules, skills, runtime tools and acceptance gates intact.
+- No automatic invocation, extra model/API, telemetry, hook activation, external dependency or global configuration change. Bootstrap continues to copy missing files only.
+- Re-run the exact add-on test suite on Linux/Python 3.13.5: 20 passed, 0 failed/skipped (7.717 seconds); compare all five Python Git blobs with the tested package. Windows, actual Codex use, OS-level network isolation and full-standard regression remain unverified. Keep the base version at 1.1.0-rc.1.
+
 ## Independent distribution candidate — 2026-12-07
 - Use a consistent Pori namespace for the development tools, skills, local scratch and examples; generalize project-specific sample commands.
 - Preserve the 60-rule standard, five skills, original attribution and Apache-2.0 notices. Do not automatically migrate existing scratch or agent configuration across namespaces.
