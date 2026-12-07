@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "reviewed": false,
+  "rules": [
+    {"glob": "docs/*", "gate": "FAST"},
+    {"glob": "src/*", "gate": "MODULE"},
+    {"glob": "src/shared/*", "gate": "INTEGRATION"},
+    {"glob": "package.json", "gate": "PACKAGE"},
+    {"glob": "package-lock.json", "gate": "PACKAGE"},
+    {"glob": "electron-builder.*", "gate": "PACKAGE"},
+    {"glob": "installer/*", "gate": "PACKAGE"}
+  ]
+}
