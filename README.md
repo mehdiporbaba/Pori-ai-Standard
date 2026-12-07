@@ -24,6 +24,10 @@
 
 [Capsule، Index و Doctor](03-software-development/templates/PORI_LOCAL_TOOLS.md) — ابزارهای Python 3.11+ برای مشاهدهٔ محدود لاگ، ناوبری هدفمند کد و تشخیص خواندنی محیط. بدون مدل/API اضافی، وابستگی خارجی، اجرای دائمی یا فعال‌سازی خودکار. فقط در صورت نیاز و پس از آزمون محیط مقصد استفاده شوند؛ راهنما بخشی از context اجباری نیست. [شواهد آزمون و محدودیت‌ها](03-software-development/VALIDATION.md).
 
+## Efficiency Preview v0.2 — افزونهٔ اختیاری کاهش مصرف منابع
+
+[راهنمای پنج ابزار محلی](03-software-development/templates/PORI_EFFICIENCY_PREVIEW.fa.md) — Token Intelligence، Smart Gate Planner، Capsule v0.2، Context Budget Inspector و Index v0.2. نسخهٔ پایه و ابزارهای v0.1 محفوظ‌اند؛ نصب فایل‌ها به معنی فعال‌سازی نیست. بدون مدل/API اضافی، ارسال مستقل داده، وابستگی خارجی، Hook یا بارگذاری اجباری. [شواهد آزمون و محدودیت‌ها](03-software-development/VALIDATION_EFFICIENCY_PREVIEW.md). Windows و کاهش واقعی توکن هنوز اعتبارسنجی نشده‌اند.
+
 ## Contact & support | ارتباط با پدیدآورنده
 
 **Mehdi Porbaba — Pori AI Standard**
