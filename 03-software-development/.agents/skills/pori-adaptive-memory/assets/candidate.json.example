@@ -1,0 +1,11 @@
+{
+  "fingerprint": "build.countertest.source-mutation",
+  "family": "build.countertest",
+  "cause_verified": false,
+  "reusable": false,
+  "discoverability_gap": false,
+  "repeat_count": 0,
+  "high_impact": false,
+  "guard": "Replace with an actual guard locator",
+  "evidence": "SYNTHETIC EXAMPLE — verify evidence before changing flags."
+}

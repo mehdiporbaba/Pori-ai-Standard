@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "reviewed": false,
+  "gates": {
+    "FAST": {
+      "joined": false,
+      "commands": [
+        [
+          "php",
+          "<REVIEWED_PHP_FAST_ADAPTER>"
+        ]
+      ],
+      "preserve": []
+    },
+    "MODULE": {
+      "joined": false,
+      "commands": [
+        [
+          "php",
+          "<REVIEWED_PHP_MODULE_ADAPTER>"
+        ]
+      ],
+      "preserve": []
+    },
+    "INTEGRATION": {
+      "joined": false,
+      "commands": [
+        [
+          "php",
+          "<REVIEWED_PHP_INTEGRATION_ADAPTER>"
+        ]
+      ],
+      "preserve": []
+    },
+    "PACKAGE": {
+      "joined": false,
+      "commands": [
+        [
+          "php",
+          "<REVIEWED_PHP_PACKAGE_ADAPTER>"
+        ]
+      ],
+      "preserve": []
+    },
+    "FINAL": {
+      "joined": false,
+      "commands": [
+        [
+          "php",
+          "<REVIEWED_WORDPRESS_ACCEPTANCE_SCRIPT>"
+        ]
+      ],
+      "preserve": []
+    }
+  }
+}

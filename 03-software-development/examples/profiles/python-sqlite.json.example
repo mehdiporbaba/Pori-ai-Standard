@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "reviewed": false,
+  "gates": {
+    "FAST": {
+      "joined": false,
+      "commands": [
+        [
+          "python",
+          "-B",
+          "<REVIEWED_PYTHON_FAST_ADAPTER>"
+        ]
+      ],
+      "preserve": []
+    },
+    "MODULE": {
+      "joined": false,
+      "commands": [
+        [
+          "python",
+          "-B",
+          "<REVIEWED_PYTHON_MODULE_ADAPTER>",
+          "<AFFECTED_TEST_FILE>"
+        ]
+      ],
+      "preserve": []
+    },
+    "INTEGRATION": {
+      "joined": false,
+      "commands": [
+        [
+          "python",
+          "-B",
+          "<REVIEWED_PYTHON_INTEGRATION_ADAPTER>"
+        ]
+      ],
+      "preserve": []
+    },
+    "PACKAGE": {
+      "joined": false,
+      "commands": [
+        [
+          "python",
+          "-B",
+          "<REVIEWED_PACKAGE_ADAPTER>"
+        ]
+      ],
+      "preserve": []
+    },
+    "FINAL": {
+      "joined": false,
+      "commands": [
+        [
+          "python",
+          "-B",
+          "<REVIEWED_ACCEPTANCE_ADAPTER>"
+        ]
+      ],
+      "preserve": []
+    }
+  }
+}

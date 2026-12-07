@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "reviewed": false,
+  "gates": {
+    "FAST": {
+      "joined": false,
+      "commands": [
+        [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      ],
+      "preserve": []
+    },
+    "MODULE": {
+      "joined": false,
+      "commands": [
+        [
+          "node",
+          "<ABSOLUTE_NPM_CLI_JS>",
+          "run",
+          "<REVIEWED_MODULE_SCRIPT>"
+        ]
+      ],
+      "preserve": []
+    },
+    "INTEGRATION": {
+      "joined": false,
+      "commands": [
+        [
+          "node",
+          "<ABSOLUTE_NPM_CLI_JS>",
+          "run",
+          "<REVIEWED_INTEGRATION_SCRIPT>"
+        ]
+      ],
+      "preserve": []
+    },
+    "PACKAGE": {
+      "joined": false,
+      "commands": [
+        [
+          "node",
+          "<ABSOLUTE_NPM_CLI_JS>",
+          "run",
+          "<REVIEWED_PACKAGE_SCRIPT>"
+        ]
+      ],
+      "preserve": []
+    },
+    "FINAL": {
+      "joined": false,
+      "commands": [
+        [
+          "node",
+          "<ABSOLUTE_NPM_CLI_JS>",
+          "run",
+          "<REVIEWED_FINAL_SCRIPT>"
+        ]
+      ],
+      "preserve": []
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "reviewed": false,
+  "gates": {
+    "FAST": {
+      "joined": false,
+      "commands": [],
+      "preserve": []
+    },
+    "MODULE": {
+      "joined": false,
+      "commands": [],
+      "preserve": []
+    },
+    "INTEGRATION": {
+      "joined": false,
+      "commands": [],
+      "preserve": []
+    },
+    "PACKAGE": {
+      "joined": false,
+      "commands": [],
+      "preserve": []
+    },
+    "FINAL": {
+      "joined": false,
+      "commands": [],
+      "preserve": []
+    }
+  }
+}

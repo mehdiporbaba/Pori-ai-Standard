@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Owned run manifest",
+  "type": "object",
+  "required": [
+    "schema",
+    "run_id",
+    "project",
+    "scratch",
+    "root_identity",
+    "scratch_identity",
+    "created_epoch",
+    "joined_contract"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "project": {
+      "type": "string"
+    },
+    "scratch": {
+      "type": "string"
+    },
+    "root_identity": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "scratch_identity": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "created_epoch": {
+      "type": "number"
+    },
+    "joined_contract": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": true
+}

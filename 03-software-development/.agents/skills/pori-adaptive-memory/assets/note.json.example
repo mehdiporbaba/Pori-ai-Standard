@@ -1,0 +1,12 @@
+{
+  "id": "l-countertest-source",
+  "rule": "Run mutation checks on disposable or in-memory inputs; do not rewrite the product source.",
+  "cause": "A stopped mutation test can leave source changes behind.",
+  "guard": "example: tests/test_source_unchanged.py (replace with actual test)",
+  "exceptions": "Never weaken mandatory negative tests; verify the real harness.",
+  "evidence": [
+    "SYNTHETIC EXAMPLE — replace with verified commit/test locator."
+  ],
+  "derived_from": [],
+  "archive_ref": null
+}

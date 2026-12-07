@@ -1,0 +1,46 @@
+{
+  "replaces": [
+    "l-countertest-source",
+    "l-countertest-interrupt"
+  ],
+  "entry": {
+    "id": "p-countertest-isolation",
+    "kind": "principle",
+    "family": "build.countertest",
+    "fingerprint": "build.countertest.isolation",
+    "critical": false,
+    "routes": [
+      {
+        "signal": "build.countertest",
+        "path": "scripts/build.py"
+      },
+      {
+        "error": "build.source-left-mutated"
+      },
+      {
+        "signal": "build.countertest",
+        "path": "tests/mutations"
+      }
+    ],
+    "review_by": "2027-03-07",
+    "aliases": [
+      "build.countertest.source-mutation",
+      "build.countertest.interrupted-write"
+    ]
+  },
+  "note": {
+    "id": "p-countertest-isolation",
+    "rule": "Run mutation checks on disposable or in-memory inputs; do not rewrite the product source.",
+    "cause": "A stopped mutation test can leave source changes behind.",
+    "guard": "example: tests/test_source_unchanged.py (replace with actual test)",
+    "exceptions": "Never weaken mandatory negative tests; verify the real harness.",
+    "evidence": [
+      "SYNTHETIC EXAMPLE — replace with verified commit/test locator."
+    ],
+    "derived_from": [
+      "l-countertest-source",
+      "l-countertest-interrupt"
+    ],
+    "archive_ref": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

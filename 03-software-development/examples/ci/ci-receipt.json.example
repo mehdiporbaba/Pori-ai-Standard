@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "workflow": "synthetic-development",
+  "ref": "refs/heads/development/example",
+  "event": "push",
+  "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "current_head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "run_id": 123,
+  "job_id": 456,
+  "run_attempt": 1,
+  "status": "completed",
+  "conclusion": "failure",
+  "retry_safe": false,
+  "first_failure": {
+    "step": "dependency preflight",
+    "category": "infrastructure_deterministic",
+    "evidence": "Synthetic example: pinned manifest does not exist; product test did not run.",
+    "transient_verified": false
+  }
+}

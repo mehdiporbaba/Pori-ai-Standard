@@ -1,0 +1,3 @@
+# Cleanup safety
+The runner creates a fresh UUID directory and ownership marker. On success it checks root/run identity, marker, ordinary files/directories and no reparse points, then deletes only that directory after preserving requested receipts. The child receives TEMP/TMP/TMPDIR; global settings remain unchanged.
+A joined adapter is a reviewed contract, not proof of process-tree isolation; detached descendants and hard kills require manual review. Failure/interrupt/lock means retain evidence and residual. No automated removal of old run folders or broad Temp/cache. Copy needed artifacts and verify hashes; never store real data or keys in scratch/logs. Windows ACL and filesystem compatibility are environment responsibilities.

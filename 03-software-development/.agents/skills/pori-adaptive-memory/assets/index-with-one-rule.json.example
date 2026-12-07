@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "l-countertest-source",
+      "kind": "lesson",
+      "family": "build.countertest",
+      "fingerprint": "build.countertest.source-mutation",
+      "critical": false,
+      "routes": [
+        {
+          "signal": "build.countertest",
+          "path": "scripts/build.py"
+        },
+        {
+          "error": "build.source-left-mutated"
+        }
+      ],
+      "review_by": "2027-03-07",
+      "aliases": []
+    }
+  ]
+}

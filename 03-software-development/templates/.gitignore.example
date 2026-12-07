@@ -1,0 +1,5 @@
+# Merge manually into the target .gitignore; do not overwrite existing rules.
+.pori-local/
+__pycache__/
+*.pyc
+# Project-specific generated outputs and caches must be reviewed separately.

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "reviewed": false,
+  "gates": {
+    "FAST": {
+      "joined": false,
+      "commands": [
+        [
+          "dotnet",
+          "build",
+          "--no-restore"
+        ]
+      ],
+      "preserve": []
+    },
+    "MODULE": {
+      "joined": false,
+      "commands": [
+        [
+          "dotnet",
+          "test",
+          "--no-restore",
+          "--filter",
+          "<MODULE_FILTER>"
+        ]
+      ],
+      "preserve": []
+    },
+    "INTEGRATION": {
+      "joined": false,
+      "commands": [
+        [
+          "dotnet",
+          "test",
+          "--no-restore"
+        ]
+      ],
+      "preserve": []
+    },
+    "PACKAGE": {
+      "joined": false,
+      "commands": [
+        [
+          "dotnet",
+          "publish",
+          "--no-restore",
+          "-c",
+          "Release"
+        ]
+      ],
+      "preserve": []
+    },
+    "FINAL": {
+      "joined": false,
+      "commands": [
+        [
+          "dotnet",
+          "test",
+          "--no-restore",
+          "-c",
+          "Release"
+        ]
+      ],
+      "preserve": []
+    }
+  }
+}

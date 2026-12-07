@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sanitized CI receipt",
+  "type": "object",
+  "required": [
+    "schema",
+    "workflow",
+    "ref",
+    "event",
+    "head_sha",
+    "current_head_sha",
+    "run_id",
+    "run_attempt",
+    "status",
+    "conclusion"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "workflow": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "event": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "head_sha": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    },
+    "current_head_sha": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    },
+    "run_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "job_id": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "run_attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "in_progress",
+        "requested",
+        "waiting",
+        "pending",
+        "completed"
+      ]
+    },
+    "conclusion": {
+      "enum": [
+        null,
+        "success",
+        "failure",
+        "cancelled",
+        "skipped",
+        "neutral",
+        "timed_out",
+        "action_required",
+        "stale",
+        "startup_failure"
+      ]
+    },
+    "retry_safe": {
+      "type": "boolean",
+      "default": false
+    },
+    "first_failure": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "step",
+            "category",
+            "evidence",
+            "transient_verified"
+          ],
+          "properties": {
+            "step": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "category": {
+              "enum": [
+                "infrastructure_transient",
+                "infrastructure_deterministic",
+                "provenance",
+                "fixture",
+                "assertion",
+                "security",
+                "unknown"
+              ]
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "transient_verified": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "conclusion": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "conclusion": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "conclusion": {
+            "enum": [
+              "failure",
+              "timed_out",
+              "startup_failure"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "first_failure"
+        ],
+        "properties": {
+          "first_failure": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "first_failure": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,2 @@
+# Checkpoint and resume
+Use git status --short, git rev-parse HEAD, git diff --stat and targeted git diff -- path. Keep fixed project instructions stable across a wave when practical; model/tool changes may affect cache hits. Use measured usage if available, not guessed savings. If compaction repeats with no progress, preserve a verified checkpoint and start a bounded context from NEXT. Do not delete session data, weaken permissions, or treat a summary as primary evidence.

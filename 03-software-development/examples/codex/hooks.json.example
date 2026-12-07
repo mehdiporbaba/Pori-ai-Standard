@@ -1,0 +1,28 @@
+{
+  "description": "Optional advisory only; review absolute script path and trust before activation",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B tools/pori-standard/stop_hook.py",
+            "timeout": 10,
+            "statusMessage": "Checking task handoff"
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B tools/pori-standard/stop_hook.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}
