@@ -8,7 +8,7 @@
 
 > Created and maintained by **[Mehdi Porbaba (@mehdiporbaba)](https://github.com/mehdiporbaba)**.
 >
-> **Core:** 1.1.0-rc.1 · **Optional extensions:** Adaptive Memory v1.0, Local Tools v0.1, Efficiency Preview v0.2 · **Python:** 3.11+ · **License:** [Apache-2.0](LICENSE) / [NOTICE](NOTICE)
+> **Core:** 1.1.0-rc.1 · **Optional extensions:** Adaptive Memory v1.0, Local Tools v0.1, Efficiency Preview v0.2, Evidence-driven Optimization 1.2 review preview · **Python:** 3.11+ · **License:** [Apache-2.0](LICENSE) / [NOTICE](NOTICE)
 
 [English overview](#english-overview) · [راهنمای فارسی](#persian-guide) · [Quick start](#quick-start) · [Tools](#tools) · [Validation](#validation) · [Support](#support) · [License](#license)
 
@@ -30,6 +30,7 @@ Pori AI Standard is an open-source, technology-independent development methodolo
 | [Adaptive Memory](03-software-development/.agents/skills/pori-adaptive-memory/README.fa.md) | Convert verified, reusable failure lessons into discoverable controls. |
 | [Local Tools v0.1](03-software-development/templates/PORI_LOCAL_TOOLS.md) | Capsule, Index and Doctor: bounded inspection, navigation and environment checks. |
 | [Efficiency Preview v0.2](03-software-development/templates/PORI_EFFICIENCY_PREVIEW.fa.md) | Usage reporting, advisory gate planning, streaming log analysis, context auditing and indexed code navigation. |
+| [Evidence-driven Optimization 1.2](03-software-development/templates/PORI_EVIDENCE_PREVIEW.fa.md) | Explicit capture, paired pilot analysis, compact AGENTS, pinned read-only policy and checkpoint checks; review preview. |
 
 ### Why Pori?
 
@@ -39,7 +40,7 @@ Pori AI Standard is an open-source, technology-independent development methodolo
 - Preserve original evidence, mandatory regression tests, domain-specific controls and explicit release approval.
 - Keep optional features opt-in. No required hook, daemon, proxy, MCP server or global Codex configuration is introduced by the optional utilities.
 
-**Current status:** this development branch contains the v0.2 preview alongside the unchanged core and v0.1 tools. Windows validation, a full integrated regression run and measured Codex token savings remain outstanding. Historical and isolated synthetic test results are documented separately. Do not treat this branch as a stable release or infer a savings percentage from file sizes.
+**Current status:** the 1.2 evidence-driven review preview keeps the 60-rule core count and existing optional tools, refines selected rules, and prioritizes measured efficiency over feature expansion. The core compatibility version remains 1.1.0-rc.1. The reconstructed Linux candidate passed 57 synthetic v0.2/evidence regressions; the full checkout suite, Windows validation and actual Codex paired pilot are outstanding. No measured token, cost, quota or break-even claim. See [validation](03-software-development/VALIDATION_EVIDENCE_PREVIEW.md).
 
 For English-speaking contributors, the Python CLI help, skill instructions and [v0.2 validation report](03-software-development/VALIDATION_EFFICIENCY_PREVIEW.md) provide a starting point. The detailed engineering standard and most adoption documentation are currently in Persian.
 
@@ -158,6 +159,19 @@ FAST به‌تنهایی برای تغییر رفتار کافی نیست. گی�
 
 ---
 
+## Evidence-driven Optimization 1.2 — review preview
+
+- **Measurement first:** opt-in `pori_capture.py` captures a single explicitly authorized existing Codex CLI invocation; `pori_evidence.py` parses local JSONL, reports acceptance, incomplete runs and paired task statistics. No hidden or extra model call.
+- **Stable context:** root/template AGENTS each under 1024 bytes in the candidate; changing state is separate. Prior controls remain in the on-demand policy. Provider caching and rendered-context tokens are not controlled by Pori.
+- **Mechanical priorities:** Capsule, verified handoff, bounded hash-aware reads; pinned policy reduces repeat approval only for the exact previously reviewed content. Index, Gate Planner, Adaptive Memory and Doctor remain optional experiments; native tools first for simple work.
+- **Evidence gate:** at least 20 distinct comparable tasks, two AB/BA paired repetitions per task, all acceptance checks passed and one measurement stratum; real setup and extra maintenance costs needed for a break-even estimate. A small or incomplete pilot is only a case study. No actual paired Codex pilot has been executed.
+
+[راهنمای اجرایی فارسی](03-software-development/templates/PORI_EVIDENCE_PREVIEW.fa.md) · [قواعد کامل کاربردی](03-software-development/templates/PORI_ENGINEERING_POLICY.md) · [شواهد و محدودیت‌ها](03-software-development/VALIDATION_EVIDENCE_PREVIEW.md)
+
+ابزارها فقط با انتخاب صریح کاربر اجرا می‌شوند. گیت Context محلی و اختیاری است؛ CI، Hook، مدل یا API اضافی فعال نشده است. Wrapper اجرای Codex موجود را ثبت می‌کند و رفتار شبکه‌ای معمول Codex تابع محیط خودش است. هیچ ادعای کاهش هزینه یا توکن واقعی نداریم. این نسخه نیازمند بازبینی مستقل است.
+
+---
+
 ## Quick start
 
 ### Prerequisites | پیش‌نیازها
@@ -174,7 +188,7 @@ Python utilities use the standard library. The project-specific build/test comma
 فرمان‌های زیر به همین شاخهٔ پیش‌نمایش اشاره دارند؛ برای استفادهٔ قابل تکرار در پروژه، پس از بازبینی commit دقیق را ثبت کنید. دریافت مخزن از GitHub به شبکه نیاز دارد، اما ابزارهای تحلیلی اختیاری پس از دریافت برای اجرای محلی طراحی شده‌اند.
 
 ~~~powershell
-git clone --branch feature/pori-efficiency-preview-v02 https://github.com/mehdiporbaba/Pori-ai-Standard.git
+git clone --branch feature/pori-evidence-v12 https://github.com/mehdiporbaba/Pori-ai-Standard.git
 cd Pori-ai-Standard
 git rev-parse HEAD
 python --version
@@ -437,11 +451,12 @@ Pori's optional analysis utilities are intended to run locally without additiona
 | CI Triage | 8/8 | Isolated Linux tests, v1.1.0-rc.1 |
 | Adaptive Memory v1.0 | 22/22 | Recorded isolated synthetic tests |
 | Local Tools v0.1 | 20/20 | Isolated Linux/Python 3.13.5, 7.717 s |
-| Efficiency Preview v0.2 | 28/28 | Isolated Linux/Python 3.13.5; 6.123 s initial, 6.405 s recorded integration recheck |
+| Efficiency Preview v0.2 | 28/28 | Historical isolated run; also passed in the 1.2 candidate recheck |
+| Evidence-driven 1.2 + v0.2 | 57/57 | Reconstructed Linux/Python 3.13.5 subset: 29 new + 28 regression; no real Codex calls, not the full checkout suite |
 
 این جدول بازتاب شواهد ثبت‌شده در مستندات است. نتایج ردیف‌ها را با هم به‌عنوان یک اجرای کامل و موفق روی HEAD فعلی جمع نکنید. آزمون ابزار قطعی جای ارزیابی رفتار عامل، آزمون Windows یا بنچمارک توکن واقعی را نمی‌گیرد.
 
-[VALIDATION.md](03-software-development/VALIDATION.md) · [VALIDATION_EFFICIENCY_PREVIEW.md](03-software-development/VALIDATION_EFFICIENCY_PREVIEW.md)
+[VALIDATION.md](03-software-development/VALIDATION.md) · [VALIDATION_EFFICIENCY_PREVIEW.md](03-software-development/VALIDATION_EFFICIENCY_PREVIEW.md) · [VALIDATION_EVIDENCE_PREVIEW.md](03-software-development/VALIDATION_EVIDENCE_PREVIEW.md)
 
 ### Reproduce tests
 

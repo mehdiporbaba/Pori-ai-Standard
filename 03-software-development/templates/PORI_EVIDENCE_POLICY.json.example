@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "reviewed": false,
+  "project_sha256": "REPLACE",
+  "files": {
+    "src/example.py": {
+      "sha256": "REPLACE",
+      "mode": "source"
+    }
+  }
+}

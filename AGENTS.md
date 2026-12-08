@@ -1,10 +1,7 @@
-# Pori AI Standard — guidance for this reference repository
-
-- فقط بخش مرتبط از `03-software-development/` را بخوان؛ این مخزن فقط محتوای مستقل و قابل انتشار استاندارد توسعه را نگه می‌دارد.
-- برای استاندارد توسعه، README، STANDARD و فایل مرتبط را بخوان؛ تست ابزارها: python -B -m unittest discover -s 03-software-development/tests -v. شواهد Windows جداگانه لازم‌اند.
-- هیچ مخزن یا دارایی خصوصی عمومی نشود؛ راز، داده واقعی، log و scratch ثبت نشوند. الگوهای config/Hook/CI غیرفعال؛ تغییر و trust فقط با مجوز.
-- استاندارد جدید را نسخه‌دار و قابل آزمون نگه دار؛ ادعای نتیجه یا صرفه‌جویی بدون شاهد ممنوع. در انتقال به پروژه‌ها فایل موجود را overwrite نکن.
-
-- برای تغییر CI فقط بخش G استاندارد، CI_POLICY و اسکیل pori-ci-triage مرتبط را بخوان. از HEAD و job واقعی شروع کن؛ Retry قطعی و لغو اجرای پذیرش ممنوع؛ هیچ workflow نمونه را بدون مجوز فعال نکن.
-- پیش از هر انتشار عمومی، فایل‌ها و تاریخچه Git، شاخه‌ها، PRها و متادیتای مؤلف را از نظر اسرار، اطلاعات شخصی و دارایی‌های خارج از دامنه بررسی کن. فقط نام و پیوند عمومیِ مجاز برای انتساب، و نمونه‌های ساختگی پذیرفته شوند. نتایج بررسی محدود به دامنه و روش واقعی آن است.
-- در بازتوزیع یا پذیرش استاندارد، LICENSE و NOTICE و اعلامیه‌های لازم را طبق Apache-2.0 حفظ کن. مجوز فقط به محتوای مشمول دامنه مشخص‌شده در NOTICE تعلق دارد.
+# Pori reference repository
+- Read only the relevant standard section and skill. Keep this prefix stable; state and NEXT belong later, never here.
+- Audit HEAD/status/diff once; recheck on material change/resume. Prefer rg and small ranges, no raw logs or repeated reads.
+- Preserve all 60 rules, security, acceptance gates, and existing work. No blind retry or unneeded rebuild; use evidence, report tests/skips honestly.
+- Before CI/release/publication, read 03-software-development/REFERENCE_REPOSITORY_POLICY.md; keep private assets, secrets, logs and scratch out of Git.
+- Use relevant tests in 03-software-development/tests. Windows and live Codex need separate evidence. Optional tools only on demand; no auto hooks, trust, config or merge.
+- Keep LICENSE/NOTICE; preserve prior instructions when adopting. End with concise evidence and NEXT.
