@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "reviewed": false,
+  "task_id": "replace-task",
+  "repeat": 1,
+  "arm": "baseline",
+  "order": "AB",
+  "kind": "small",
+  "variant": "full",
+  "model": "replace-model",
+  "effort": "medium",
+  "cache_condition": "unknown",
+  "head": "REPLACE",
+  "task_sha256": "REPLACE",
+  "environment_sha256": "REPLACE",
+  "initial_state_sha256": "REPLACE",
+  "acceptance_sha256": "REPLACE",
+  "agents_sha256": "REPLACE",
+  "cli_version": "replace-version",
+  "sandbox": "read-only"
+}

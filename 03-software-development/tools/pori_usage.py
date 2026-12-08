@@ -1,5 +1,6 @@
 """Read an explicitly selected single-invocation Codex exec --json capture."""
 from pathlib import Path
+import hashlib
 import sys
 sys.dont_write_bytecode = True
 from pori_local import require, strict_json
@@ -9,14 +10,17 @@ FIELDS = ('input_tokens', 'cached_input_tokens', 'cache_write_input_tokens', 'ou
 ITEMS = ('command_execution', 'mcp_tool_call', 'web_search', 'file_change')
 
 
-def report(path):
+def report(path, include_hash=False):
     usage = dict.fromkeys(FIELDS)
     counts = dict.fromkeys(ITEMS, 0)
     terminal = None
     seen = set()
     started = failed_commands = events = 0
+    hasher = hashlib.sha256() if include_hash else None
     with stream_file(path, 256 * MIB) as (f, size):
         for number, line in lines(f, size, 8 * MIB, 200000):
+            if hasher is not None:
+                hasher.update(line)
             if number == 1:
                 line = line.removeprefix(b'\xef\xbb\xbf')
             if not line.strip():
@@ -56,12 +60,15 @@ def report(path):
     require(inp is None or written is None or written <= inp, 'Cache write exceeds input')
     require(out is None or reason is None or reason <= out, 'Reasoning exceeds output')
     total = inp + out if inp is not None and out is not None else None
-    return {'status': 'completed_capture' if terminal == 'turn.completed' else 'failed_or_incomplete_capture',
+    result = {'status': 'completed_capture' if terminal == 'turn.completed' else 'failed_or_incomplete_capture',
             'events': events, 'terminal': terminal, 'usage': usage,
             'uncached_input_tokens': inp - cache if inp is not None and cache is not None else None,
             'observed_input_plus_output': total, 'completed_item_counts': counts,
             'failed_command_items': failed_commands, 'build_count': None, 'retry_count': None,
             'compaction_count': None, 'acceptance': 'not established', 'billing_or_quota': None}
+    if hasher is not None:
+        result['capture_sha256'] = hasher.hexdigest()
+    return result
 
 
 def compare(before, after, reviewed, accepted):

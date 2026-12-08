@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "head": "REPLACE",
+  "diff_sha256": "REPLACE",
+  "environment_sha256": "REPLACE",
+  "done": "REPLACE",
+  "next": "REPLACE",
+  "evidence": "REPLACE"
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## Evidence-driven Optimization 1.2 — review preview — 2026-12-08
+- Prioritize measurement, stable minimal instructions and mechanical savings; retain 60-rule numbering and all required controls. Preserve detailed policies separately; keep existing optional Index and Gate Planner experimental.
+- Add explicit single-invocation capture and offline paired analysis, pinned read-only policy, context gate and checkpoint checks. Preserve the existing usage CLI schema by default; optional capture digest in the same stream pass.
+- Add inert example files and local-only dogfooding. No forced execution, active CI/hook, global settings or extra model/API. Core compatibility VERSION stays 1.1.0-rc.1.
+- 57 synthetic regressions passed in the reconstructed Linux subset (29 new, 28 v0.2); actual full checkout, Windows, provider caching, real paired pilot and break-even remain unverified. See 03-software-development/VALIDATION_EVIDENCE_PREVIEW.md.
+
 ## Optional local tools v0.1 (preview) — 2026-12-07
 - Add Capsule, Index and Doctor, their stdlib-only helper, on-demand guide, and 20 synthetic tests. Keep all existing rules, skills, runtime tools and acceptance gates intact.
 - No automatic invocation, extra model/API, telemetry, hook activation, external dependency or global configuration change. Bootstrap continues to copy missing files only.
